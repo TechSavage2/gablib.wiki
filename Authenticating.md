@@ -1,6 +1,3 @@
-Authenticating
-==============
-
 Using The Default Environment Based Method
 ------------------------------------------
 
