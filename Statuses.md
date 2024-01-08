@@ -23,6 +23,8 @@ Posting a Status To a Group
 To instead post a status to a group that you are member of:
 
 ```JavaScript
+import { postStatus } from './api.auth.statuses.js';
+
 const result = await postStatus(loginObject, 'Hello, world!', {
   groupId: '12345'  // a valid groupId 
 });
@@ -38,6 +40,7 @@ Adding a Poll To a Status
 Add a poll using either the `Poll` object, or manually defining one using JSON.
 
 ```JavaScript
+import { postStatus } from './api.auth.statuses.js';
 import { Poll } from './src/obj/Poll.js';
 
 const result = await postStatus(loginObject, 'What\'s the best option?', {
@@ -52,6 +55,8 @@ Set the `visibility` option. You can import `enumVisibility` from `src/enums.js`
 if you're unsure of the various options:
 
 ```JavaScript
+import { postStatus } from './api.auth.statuses.js';
+
 const result = await postStatus(loginObject, 'This is a private post.', {
   visibility: 'private'
 });
@@ -64,6 +69,8 @@ The process is the same as above, just add a `replyId` property set with a paren
 ID.
 
 ```JavaScript
+import { postStatus } from './api.auth.statuses.js';
+
 const result = await postStatus(loginObject, 'This is a comment.', {
   replyId: '123456789'  // a valid Status or Comment parent ID
 });
@@ -121,6 +128,8 @@ Getting a Single Status
 To get a single Status simply obtain the ID of the Status:
 
 ```JavaScript
+import { getStatus } from './api.auth.statuses.js';
+
 const result = await getStatus(loginObject, '1234567890');
 // result.content, if result.ok = true
 ```
@@ -132,6 +141,8 @@ Editing a post is just like posting a message, but with the `editId` property se
 object.
 
 ```JavaScript
+import { postStatus } from './api.auth.statuses.js';
+
 const result = await postStatus(loginObject, 'This post has been edited.', {
   editId: '1234567890'  // ID of the post you own that you want to edit
 });
@@ -158,8 +169,10 @@ Deleting a Status
 Obtain the Status ID from the post you want to delete, then call:
 
 ```JavaScript
+import { deleteStatus } from './api.auth.statuses.js';
+
 const result = await deleteStatus(loginObject, '1234567890');
-// result.content will be null
+// result.ok, but result.content will be null
 ```
 
 _Note: You need to either own or have admin rights to delete a Status._
