@@ -97,7 +97,7 @@ const attachment = await uploadMedia(loginObject, pathOrBuffer);
 
 // Post Status with attachments
 const result = await postStatus(loginObject, 'Look at this image!', {
-  attachments: [ attachment ]
+  attachmentsIds: [ attachment.content.id ]
 });
 ```
 
