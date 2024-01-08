@@ -22,7 +22,9 @@ const result = await postStatus(loginObject, 'Hello, world!', {
 });
 ```
 
-You can obtain a list of groups you are member of using the [getMyGroups()](todo) method.
+You can obtain a list of groups you are member of using
+the [getMyGroups()](https://github.com/TechSavage2/gablib/wiki/Groups#obtain-a-list-of-your-membership-groups)
+method.
 
 Adding a Poll To a Status
 -------------------------
