@@ -1,6 +1,3 @@
-gablib
-======
-
 Getting Started
 ---------------
 
