@@ -86,6 +86,8 @@ _Note: A Mastodon site can limit what kind of file you can upload, so check with
 
 The attachments are given as an array to the `attachments` property in the options object.
 
+When you provide attachments a text body is not required as it otherwise is.
+
 You can use the following to upload one or several attachments.
 
 A single attachment:
