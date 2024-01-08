@@ -1,7 +1,7 @@
 Using The Default Environment Based Method
 ------------------------------------------
 
-When you call `login()` with no argument `login()` will look for the following environment exports
+When you call `login()` with no arguments `login()` will look for the following environment exports
 on your local system.
 
 **Linux**

@@ -1,14 +1,14 @@
 Posting a Status To Your Own Home Timeline
 ------------------------------------------
 
-Obtain the LoginObject using one of the methods listed
+Obtain the `LoginObject` using one of the methods listed
 in [Authenticating](https://github.com/TechSavage2/gablib/wiki/Authenticating), then:
 
 ```JavaScript
 import { postStatus } from './api.auth.statuses.js';
 
 const result = await postStatus(loginObject, 'Hello, world!');
-// result.ok = true
+// result.ok = true. result.content JSON of the posted Status
 ```
 
 Posting a Status To a Group
@@ -17,7 +17,9 @@ Posting a Status To a Group
 To instead post a status to a group that you are member of:
 
 ```JavaScript
-const result = await postStatus(loginObject, 'Hello, world!', { groupId: '1501' });
+const result = await postStatus(loginObject, 'Hello, world!', {
+  groupId: '12345'  // a valid groupId 
+});
 ```
 
 You can obtain a list of groups you are member of using the [getMyGroups()](todo) method.
