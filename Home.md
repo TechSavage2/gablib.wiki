@@ -1,6 +1,29 @@
 gablib
 ======
 
+Getting Started
+---------------
+
+Make sure you have a registered and active account with the Mastodon site you want to log on to.
+
+Make sure to initialize environmental variables on your
+system ([see how-to here](./Authenticating#using-the-default-environment-based-method)).
+
+To test if your env credentials are correct and login is working, you can run:
+
+```bash
+$ node test-login
+```
+
+If everything went fine you will see "SUCCESS" printed to console together with some account
+information for your account.
+
+To call API functions then is simply a matter of logging in and use the resulting
+`LoginObject` as argument for API calls that require authentication:
+
+Examples
+--------
+
 Here you will find useful tips and examples, as well as documentation.
 
 - [Authenticating](./Authenticating)
