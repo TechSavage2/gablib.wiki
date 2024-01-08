@@ -23,8 +23,14 @@ Examples
 
 Here you will find useful tips and examples, as well as documentation.
 
+All examples requiring authentications assumes you are already logged in and have already imported
+the necessary imports for that, and obtained the `LoginObject`
+via `login()`. The examples will only show new imports needed for the example. See Authenticating
+below for details.
+
 - [Authenticating](./Authenticating)
 - [Statuses](./Statuses)
+- [Groups](./Groups)
 
 **Please note** that this package is specifically written to mitigate limitations and changes on
 some Mastodon instances (such as Gab), which have non-standard APIs, removed OAuth for custom client
