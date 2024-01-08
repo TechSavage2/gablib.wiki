@@ -105,20 +105,20 @@ For multiple attachments it's recommended to upload them asynchronous/in paralle
 the `Promise.all()` method to handle this:
 
 ```JavaScript
-const myAttachments = await Promise.all([
+const attachments = await Promise.all([
   uploadMedia(loginObject, '/path/to/file1.jpg'),
   uploadMedia(loginObject, '/path/to/file2.png'),
   uploadMedia(loginObject, '/path/to/file3.mp4')
 ]);
 
 // extract media Ids (removing failed ones), todo: handle errors
-const attachmentIds = myAttachments
+const attachmentIds = attachments
   .filter(e => e.ok)
   .map(e => e.content.id);
 
 // post message with attachment ids as an array
 const result = await postStatus(loginObject, 'Take a look at these files:', {
-  attachments: myAttachments
+  attachmentsIds: attachmentIds
 });
 ```
 
