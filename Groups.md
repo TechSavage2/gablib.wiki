@@ -1,11 +1,14 @@
+All examples requiring authentications assumes you are already logged in and have already imported
+the necessary imports for that. The examples will only show new elements introduces needed for the
+example.
+
+See [authenticating](./Authenticating) for details.
+
 Obtain a List of Your Membership Groups
 ---------------------------------------
 
 ```JavaScript
-import { login } from '../src/login.js';
 import { getMyGroups } from '../src/api.auth.groups.js';
-
-const loginObject = await login();
 
 const result = await getMyGroups(loginObject);
 console.log(result);

@@ -1,3 +1,9 @@
+All examples requiring authentications assumes you are already logged in and have already imported
+the necessary imports for that. The examples will only show new elements introduces needed for the
+example.
+
+See [authenticating](./Authenticating) for details.
+
 Posting a Status To Your Own Home Timeline
 ------------------------------------------
 
