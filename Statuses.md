@@ -30,8 +30,8 @@ const result = await postStatus(loginObject, 'Hello, world!', {
 });
 ```
 
-You can obtain a list of groups you are member of using
-the [getMyGroups()](https://github.com/TechSavage2/gablib/wiki/Groups#obtain-a-list-of-your-membership-groups)
+You can obtain a list of groups you are member of using the
+[getMyGroups()](https://github.com/TechSavage2/gablib/wiki/Groups#obtain-a-list-of-your-membership-groups)
 method.
 
 Adding a Poll To a Status
@@ -82,7 +82,7 @@ Adding Attachments To a Status
 Uploading attachments is done before posting a Status. The argument can be a preloaded Buffer
 object, or a string holding a path to a file.
 
-_Note: A Mastodon site can limit what kind of file you can upload so check with them first._
+_Note: A Mastodon site can limit what kind of file you can upload, so check with them first._
 
 The attachments are given as an array to the `attachments` property in the options object.
 
@@ -94,8 +94,8 @@ A single attachment:
 import { postStatus, uploadMedia } from './src/api.auth.statuses.js';
 
 const attachment = await uploadMedia(loginObject, pathOrBuffer);
-
 // Post Status with attachments
+
 const result = await postStatus(loginObject, 'Look at this image!', {
   attachmentsIds: [ attachment.content.id ]
 });
@@ -151,17 +151,21 @@ const result = await postStatus(loginObject, 'This post has been edited.', {
 If you want to use the original content you would first obtain that post using
 [`getStatus()`](#getting-a-single-status).
 
+_Note: You need to either own or have admin rights to edit a Status._
 
 Editing a Post With Attachments
 -------------------------------
 
-This is the same as editing a post. The edit will override any attachments so it's important to
-first obtain the original attachment Ids for the post and supply them back when posting. You can do
-this using [`getStatus()`](#getting-a-single-status).
+This is the same as [editing a post](./Statuses#editing-a-post). The edit will override any
+attachments, so it's important to first obtain the original attachment Ids for the post and supply
+them back when posting. You can do this using [`getStatus()`](#getting-a-single-status).
 
 Likewise, you can add and remove attachments simply by editing the attachment Ids Array. Then post
 as [usual](#adding-attachments-to-a-status) but with the `editId`
 set in the option object.
+
+_Note that there is no delete method for attachments themselves. They become orphaned files on the
+server and will have to be cleaned up by the maintainers of that server._
 
 Deleting a Status
 -----------------
