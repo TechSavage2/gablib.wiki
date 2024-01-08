@@ -5,7 +5,7 @@ Obtain the LoginObject using one of the methods listed
 in [Authenticating](https://github.com/TechSavage2/gablib/wiki/Authenticating), then:
 
 ```JavaScript
-import { postStatus } from './api.auth.timelines.js';
+import { postStatus } from './api.auth.statuses.js';
 
 const result = await postStatus(loginObject, 'Hello, world!');
 // result.ok = true
