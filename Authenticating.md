@@ -45,7 +45,7 @@ is not recommended for hard coding them. Please only this method if you load you
 database or a credential store.
 
 ```JavaScript
-import { login } from './src/login.js';
+import { login } from 'gablib/gablib.js';
 
 const loginObject = await login({
   userEmail: 'your@mastodon.email',
