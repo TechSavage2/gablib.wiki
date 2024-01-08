@@ -106,9 +106,9 @@ the `Promise.all()` method to handle this:
 
 ```JavaScript
 const myAttachments = await Promise.all([
-  uploadMedia(lo, '/path/to/file1.jpg'),
-  uploadMedia(lo, '/path/to/file2.png'),
-  uploadMedia(lo, '/path/to/file3.mp4')
+  uploadMedia(loginObject, '/path/to/file1.jpg'),
+  uploadMedia(loginObject, '/path/to/file2.png'),
+  uploadMedia(loginObject, '/path/to/file3.mp4')
 ]);
 
 // extract media Ids (removing failed ones), todo: handle errors
@@ -117,7 +117,7 @@ const attachmentIds = myAttachments
   .map(e => e.content.id);
 
 // post message with attachment ids as an array
-const result = await postStatus(lo, 'Take a look at these files:', {
+const result = await postStatus(loginObject, 'Take a look at these files:', {
   attachments: myAttachments
 });
 ```
