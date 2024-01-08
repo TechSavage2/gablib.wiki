@@ -1,5 +1,5 @@
-Getting Started
----------------
+Getting Started With gablib
+---------------------------
 
 Make sure you have a registered and active account with the Mastodon site you want to log on to.
 
