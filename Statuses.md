@@ -1,0 +1,155 @@
+Posting a Status To Your Own Home Timeline
+------------------------------------------
+
+Obtain the LoginObject using one of the methods listed
+in [Authenticating](https://github.com/TechSavage2/gablib/wiki/Authenticating), then:
+
+```JavaScript
+import { postStatus } from './api.auth.timelines.js';
+
+const result = await postStatus(loginObject, 'Hello, world!');
+// result.ok = true
+```
+
+Posting a Status To a Group
+---------------------------
+
+To instead post a status to a group that you are member of:
+
+```JavaScript
+const result = await postStatus(loginObject, 'Hello, world!', { groupId: '1501' });
+```
+
+You can obtain a list of groups you are member of using the [getMyGroups()](todo) method.
+
+Adding a Poll To a Status
+-------------------------
+
+Add a poll using either the `Poll` object, or manually defining one using JSON.
+
+```JavaScript
+import { Poll } from './src/obj/Poll.js';
+
+const result = await postStatus(loginObject, 'What\'s the best option?', {
+  poll: new Poll([ 'Option 1', 'Option 2', 'Options 3' ])
+});
+```
+
+Posting a Private Status To Home Timeline
+-----------------------------------------
+
+Set the `visibility` option. You can import `enumVisibility` from `src/enums.js`
+if you're unsure of the various options:
+
+```JavaScript
+const result = await postStatus(loginObject, 'This is a private post.', {
+  visibility: 'private'
+});
+```
+
+Posting a Comment To a Status
+-----------------------------
+
+The process is the same as above, just add a `replyId` property set with a parent status or comment
+ID.
+
+```JavaScript
+const result = await postStatus(loginObject, 'This is a comment.', {
+  replyId: '123456789'  // a valid Status or Comment parent ID
+});
+```
+
+Adding Attachments To a Status
+------------------------------
+
+Uploading attachments is done before posting a Status. The argument can be a preloaded Buffer
+object, or a string holding a path to a file.
+
+_Note: A Mastodon site can limit what kind of file you can upload so check with them first._
+
+The attachments are given as an array to the `attachments` property in the options object.
+
+You can use the following to upload one or several attachments.
+
+A single attachment:
+
+```JavaScript
+import { postStatus, uploadMedia } from './src/api.auth.statuses.js';
+
+const attachment = await uploadMedia(loginObject, pathOrBuffer);
+
+// Post Status with attachments
+const result = await postStatus(loginObject, 'Look at this image!', {
+  attachments: [ attachment ]
+});
+```
+
+For multiple attachments it's recommended to upload them asynchronous/in parallel. You can use
+the `Promise.all()` method to handle this:
+
+```JavaScript
+const myAttachments = await Promise.all([
+  uploadMedia(lo, '/path/to/file1.jpg'),
+  uploadMedia(lo, '/path/to/file2.png'),
+  uploadMedia(lo, '/path/to/file3.mp4')
+]);
+
+// extract media Ids (removing failed ones), todo: handle errors
+const attachmentIds = myAttachments
+  .filter(e => e.ok)
+  .map(e => e.content.id);
+
+// post message with attachment ids as an array
+const result = await postStatus(lo, 'Take a look at these files:', {
+  attachments: myAttachments
+});
+```
+
+Getting a Single Status
+-----------------------
+
+To get a single Status simply obtain the ID of the Status:
+
+```JavaScript
+const result = await getStatus(loginObject, '1234567890');
+// result.content, if result.ok = true
+```
+
+Editing a Post
+--------------
+
+Editing a post is just like posting a message, but with the `editId` property set at the options
+object.
+
+```JavaScript
+const result = await postStatus(loginObject, 'This post has been edited.', {
+  editId: '1234567890'  // ID of the post you own that you want to edit
+});
+```
+
+If you want to use the original content you would first obtain that post using
+[`getStatus()`](#getting-a-single-status).
+
+
+Editing a Post With Attachments
+-------------------------------
+
+This is the same as editing a post. The edit will override any attachments so it's important to
+first obtain the original attachment Ids for the post and supply them back when posting. You can do
+this using [`getStatus()`](#getting-a-single-status).
+
+Likewise, you can add and remove attachments simply by editing the attachment Ids Array. Then post
+as [usual](#adding-attachments-to-a-status) but with the `editId`
+set in the option object.
+
+Deleting a Status
+-----------------
+
+Obtain the Status ID from the post you want to delete, then call:
+
+```JavaScript
+const result = await deleteStatus(loginObject, '1234567890');
+// result.content will be null
+```
+
+_Note: You need to either own or have admin rights to delete a Status._
