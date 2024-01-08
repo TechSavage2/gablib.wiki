@@ -32,6 +32,10 @@ below for details.
 - [Statuses](./Statuses)
 - [Groups](./Groups)
 
+How to add a custom plugin to handle markdown stripping:
+
+- [Plugins](./Plugins)
+
 **Please note** that this package is specifically written to mitigate limitations and changes on
 some Mastodon instances (such as Gab), which have non-standard APIs, removed OAuth for custom client
 apps, and so forth.
