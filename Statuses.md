@@ -11,9 +11,9 @@ Obtain the `LoginObject` using one of the methods listed
 in [Authenticating](https://github.com/TechSavage2/gablib/wiki/Authenticating), then:
 
 ```JavaScript
-import { postStatus } from 'gablib/gablib.js';
+import { createStatus } from 'gablib/gablib.js';
 
-const result = await postStatus(loginObject, 'Hello, world!');
+const result = await createStatus(loginObject, 'Hello, world!');
 // result.ok = true. result.content JSON of the posted Status
 ```
 
@@ -23,9 +23,9 @@ Posting a Status To a Group
 To instead post a status to a group that you are member of:
 
 ```JavaScript
-import { postStatus } from 'gablib/gablib.js';
+import { createStatus } from 'gablib/gablib.js';
 
-const result = await postStatus(loginObject, 'Hello, world!', {
+const result = await createStatus(loginObject, 'Hello, world!', {
   groupId: '12345'  // a valid groupId 
 });
 ```
@@ -40,10 +40,10 @@ Adding a Poll To a Status
 Add a poll using either the `Poll` object, or manually defining one using JSON.
 
 ```JavaScript
-import { postStatus } from 'gablib/gablib.js';
+import { createStatus } from 'gablib/gablib.js';
 import { Poll } from 'gablib/gablib.js';
 
-const result = await postStatus(loginObject, 'What\'s the best option?', {
+const result = await createStatus(loginObject, 'What\'s the best option?', {
   poll: new Poll([ 'Option 1', 'Option 2', 'Options 3' ])
 });
 ```
@@ -55,9 +55,9 @@ Set the `visibility` option. You can import `enumVisibility` from `src/enums.js`
 if you're unsure of the various options:
 
 ```JavaScript
-import { postStatus } from 'gablib/gablib.js';
+import { createStatus } from 'gablib/gablib.js';
 
-const result = await postStatus(loginObject, 'This is a private post.', {
+const result = await createStatus(loginObject, 'This is a private post.', {
   visibility: 'private'
 });
 ```
@@ -69,9 +69,9 @@ The process is the same as above, just add a `replyId` property set with a paren
 ID.
 
 ```JavaScript
-import { postStatus } from 'gablib/gablib.js';
+import { createStatus } from 'gablib/gablib.js';
 
-const result = await postStatus(loginObject, 'This is a comment.', {
+const result = await createStatus(loginObject, 'This is a comment.', {
   replyId: '123456789'  // a valid Status or Comment parent ID
 });
 ```
@@ -93,12 +93,12 @@ You can use the following to upload one or several attachments.
 A single attachment:
 
 ```JavaScript
-import { postStatus, uploadMedia } from 'gablib/gablib.js';
+import { createStatus, uploadMedia } from 'gablib/gablib.js';
 
 const attachment = await uploadMedia(loginObject, pathOrBuffer);
 // Post Status with attachments
 
-const result = await postStatus(loginObject, 'Look at this image!', {
+const result = await createStatus(loginObject, 'Look at this image!', {
   attachmentsIds: [ attachment.content.id ]
 });
 ```
@@ -119,7 +119,7 @@ const attachmentIds = attachments
   .map(e => e.content.id);
 
 // post message with attachment ids as an array
-const result = await postStatus(loginObject, 'Take a look at these files:', {
+const result = await createStatus(loginObject, 'Take a look at these files:', {
   attachmentsIds: attachmentIds
 });
 ```
@@ -143,9 +143,9 @@ Editing a post is just like posting a message, but with the `editId` property se
 object.
 
 ```JavaScript
-import { postStatus } from 'gablib/gablib.js';
+import { createStatus } from 'gablib/gablib.js';
 
-const result = await postStatus(loginObject, 'This post has been edited.', {
+const result = await createStatus(loginObject, 'This post has been edited.', {
   editId: '1234567890'  // ID of the post you own that you want to edit
 });
 ```
