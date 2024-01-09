@@ -32,6 +32,10 @@ below for details.
 - [Statuses](./Statuses)
 - [Groups](./Groups)
 
+Misc
+
+- [Paginate](./Paginate)
+
 How to add a custom plugin to handle markdown stripping:
 
 - [Plugins](./Plugins)
