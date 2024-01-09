@@ -17,24 +17,24 @@ This is the id you use for max_id on the next request.
 
 First request:
 
-```json
+```text
 /api/v1/timeline/home?sort_by=newest
 
 {id: 1, ..},
 {id: 2, ..},
 {id: 3, ..},
-{id: 4, ..},
+{id: 4, ..}
 ```
 
 For the next request, use the last id, here 4, for `max_id`:
 
-```json
+```text
 /api/v1/timeline/home?sort_by=newest&max_id=4
 
 {id: 5, ..},
 {id: 6, ..},
 {id: 7, ..},
-{id: 8, ..},
+{id: 8, ..}
 ```
 
 Using `page`
@@ -47,22 +47,22 @@ page number for succeeding requests.
 
 First request, page defaults to 1:
 
-```json
+```text
 /api/v1/timeline/home?sort_by=newest
 
 {id: 1, ..},
 {id: 2, ..},
 {id: 3, ..},
-{id: 4, ..},
+{id: 4, ..}
 ```
 
 Increase by one for the next request:
 
-```json
+```text
 /api/v1/timeline/home?sort_by=newest&page=2
 
 {id: 5, ..},
 {id: 6, ..},
 {id: 7, ..},
-{id: 8, ..},
+{id: 8, ..}
 ```
