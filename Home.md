@@ -31,6 +31,7 @@ below for details.
 - [Authenticating](./Authenticating)
 - [Statuses](./Statuses)
 - [Groups](./Groups)
+- [Shortcuts](./Shortcuts)
 
 Misc
 
