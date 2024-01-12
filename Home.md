@@ -35,6 +35,7 @@ below for details.
 
 Misc
 
+- [(De)serializing sessions](./LoginSession)
 - [Paginate](./Paginate)
 
 How to add a custom plugin to handle markdown stripping:
