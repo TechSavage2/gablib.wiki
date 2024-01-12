@@ -11,7 +11,7 @@ Example usage:
 let lo = new LoginObject();
 
 // Next, set the path to where to store the session data
-lo.serializePath = '/home/user/.config/gablibser';
+lo.serializePath = '/path/to/sessionfile';
 
 // Pass the LoginObject to the login() function
 lo = await login(lo);
