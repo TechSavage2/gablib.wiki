@@ -6,13 +6,13 @@ Make sure you have a registered and active account with the Mastodon site you wa
 Make sure to initialize environmental variables on your
 system ([see how-to here](./Authenticating#using-the-default-environment-based-method)).
 
-To test if your env credentials are correct and login is working, you can run:
+After npm installing it to your project, test if your env credentials are correct and login is working. You can run the following to test:
 
 ```bash
-$ node test-login
+$ node node_modules/gablib/test-login.js
 ```
 
-If everything went fine you will see "SUCCESS" printed to console together with some account
+If everything went fine you will see "**SUCCESS**" printed to console together with some account
 information for your account.
 
 To call API functions then is simply a matter of logging in and use the resulting
