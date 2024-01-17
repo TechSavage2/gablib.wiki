@@ -52,9 +52,9 @@ const loginObject = await login('ALTEMAIL', 'ALTPASSWORD', 'ALTBASEURL');
 Using In-Code Credentials
 -------------------------
 
-You can pass your credentials directly to the `login()` function as an object. Just note that this
-is not recommended for hard coding them. Please only this method if you load your credentials from a
-database or a credential store.
+You can pass your credentials directly to the `login()` function as a JSON object. Just note that
+this is not recommended for hard coding them. Please only this method if you load your credentials
+from a database or a credential store.
 
 ```JavaScript
 import { login } from 'gablib/gablib.js';
