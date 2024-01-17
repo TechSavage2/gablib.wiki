@@ -4,9 +4,7 @@ Using The Default Environment Based Method
 When you call `login()` with no arguments `login()` will look for the following environment exports
 on your local system.
 
-**Linux**
-
-You can place these exports in for example your `~/.profile` file.
+**For Linux and macOS, you can use:**
 
 ```bash
 export MASTODON_USEREMAIL='your@mastodon.email'
@@ -14,11 +12,25 @@ export MASTODON_PASSWORD='yourSecretPassword'
 export MASTODON_BASEURL='https://somemastodon.site'
 ```
 
+Add this in, for example, your `~/.profile` file on Linux (or `~/.bashrc` if you're using Wayland,)
+and to the `~/.bash_profile` on macOS.
+
 To update the terminal with the exports, run:
 
 ```bash
 $ . ~/.profile
 ```
+
+**Windows (cmd)**
+
+```cmd
+setx MASTODON_USEREMAIL "your@mastodon.email"
+setx MASTODON_PASSWORD "yourSecretPassword"
+setx MASTODON_BASEURL "https://somemastodon.site"
+```
+
+Remember to restart the shell for the changes to take effect.
+
 
 Using Custom Environment Exports
 --------------------------------
