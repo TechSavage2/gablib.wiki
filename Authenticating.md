@@ -57,7 +57,7 @@ this is not recommended for hard coding them. Please only this method if you loa
 from a database or a credential store.
 
 ```JavaScript
-import { login } from 'gablib/gablib.js';
+import { login } from 'gablib';
 
 const loginObject = await login({
   userEmail: 'your@mastodon.email',

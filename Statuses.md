@@ -11,7 +11,7 @@ Obtain the `LoginObject` using one of the methods listed
 in [Authenticating](https://github.com/TechSavage2/gablib/wiki/Authenticating), then:
 
 ```JavaScript
-import { createStatus } from 'gablib/gablib.js';
+import { createStatus } from 'gablib';
 
 const result = await createStatus(loginObject, 'Hello, world!');
 // result.ok = true. result.content JSON of the posted Status
@@ -23,7 +23,7 @@ Posting a Status To a Group
 To instead post a status to a group that you are member of:
 
 ```JavaScript
-import { createStatus } from 'gablib/gablib.js';
+import { createStatus } from 'gablib';
 
 const result = await createStatus(loginObject, 'Hello, world!', {
   groupId: '12345'  // a valid groupId 
@@ -40,8 +40,8 @@ Adding a Poll To a Status
 Add a poll using either the `Poll` object, or manually defining one using JSON.
 
 ```JavaScript
-import { createStatus } from 'gablib/gablib.js';
-import { Poll } from 'gablib/gablib.js';
+import { createStatus } from 'gablib';
+import { Poll } from 'gablib';
 
 const result = await createStatus(loginObject, 'What\'s the best option?', {
   poll: new Poll([ 'Option 1', 'Option 2', 'Options 3' ])
@@ -55,7 +55,7 @@ Set the `visibility` option. You can import `enumVisibility` from `src/enums.js`
 if you're unsure of the various options:
 
 ```JavaScript
-import { createStatus } from 'gablib/gablib.js';
+import { createStatus } from 'gablib';
 
 const result = await createStatus(loginObject, 'This is a private post.', {
   visibility: 'private'
@@ -69,7 +69,7 @@ The process is the same as above, just add a `replyId` property set with a paren
 ID.
 
 ```JavaScript
-import { createStatus } from 'gablib/gablib.js';
+import { createStatus } from 'gablib';
 
 const result = await createStatus(loginObject, 'This is a comment.', {
   replyId: '123456789'  // a valid Status or Comment parent ID
@@ -93,7 +93,7 @@ You can use the following to upload one or several attachments.
 A single attachment:
 
 ```JavaScript
-import { createStatus, uploadMedia } from 'gablib/gablib.js';
+import { createStatus, uploadMedia } from 'gablib';
 
 const attachment = await uploadMedia(loginObject, pathOrBuffer);
 // Post Status with attachments
@@ -130,7 +130,7 @@ Getting a Single Status
 To get a single Status simply obtain the ID of the Status:
 
 ```JavaScript
-import { getStatus } from 'gablib/gablib.js';
+import { getStatus } from 'gablib';
 
 const result = await getStatus(loginObject, '1234567890');
 // result.content, if result.ok = true
@@ -143,7 +143,7 @@ Editing a post is just like posting a message, but with the `editId` property se
 object.
 
 ```JavaScript
-import { createStatus } from 'gablib/gablib.js';
+import { createStatus } from 'gablib';
 
 const result = await createStatus(loginObject, 'This post has been edited.', {
   editId: '1234567890'  // ID of the post you own that you want to edit
@@ -175,7 +175,7 @@ Deleting a Status
 Obtain the Status ID from the post you want to delete, then call:
 
 ```JavaScript
-import { deleteStatus } from 'gablib/gablib.js';
+import { deleteStatus } from 'gablib';
 
 const result = await deleteStatus(loginObject, '1234567890');
 // result.ok, but result.content will be null

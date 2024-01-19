@@ -11,7 +11,7 @@ Getting a List of Your Shortcuts
 --------------------------------
 
 ```JavaScript
-import { getShortcuts } from 'gablib/gablib.js';
+import { getShortcuts } from 'gablib';
 
 const result = await getShortcuts(loginObject);
 ```
@@ -40,7 +40,7 @@ Clearing Unread Count
 Notice the `unread_count` property. You can clear it using:
 
 ```JavaScript
-import { clearShortcutCount } from 'gablib/gablib.js';
+import { clearShortcutCount } from 'gablib';
 
 const result = await clearShortcutCount(loginObject, '56');
 ```
@@ -52,7 +52,7 @@ To add a bookmark all you need to do is to provide it the type, either group or 
 for that group or account:
 
 ```JavaScript
-import { addShortcut } from 'gablib/gablib.js';
+import { addShortcut } from 'gablib';
 
 const result = await addShortcut(loginObject, '1234', 'group');
 ```
@@ -63,7 +63,7 @@ Deleting a Shortcut
 To delete a bookmark all you need to do is to provide it the shortcut id:
 
 ```JavaScript
-import { deleteShortcut } from 'gablib/gablib.js';
+import { deleteShortcut } from 'gablib';
 
 const result = await addShortcut(loginObject, '56');
 ```
@@ -75,7 +75,7 @@ To change the order in which shortcuts appear you would first obtain the list of
 rearrange the order. Finally, provide a list of only the IDs for the shortcuts in an Array and call:
 
 ```JavaScript
-import { reorderShortcuts } from 'gablib/gablib.js';
+import { reorderShortcuts } from 'gablib';
 
 const result = await reorderShortcuts(loginObject, arrayWithShortcutIds);
 ```

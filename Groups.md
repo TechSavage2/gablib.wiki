@@ -8,7 +8,7 @@ Obtain a List of Your Membership Groups
 ---------------------------------------
 
 ```JavaScript
-import { getMyGroups } from 'gablib/gablib.js';
+import { getMyGroups } from 'gablib';
 
 const result = await getMyGroups(loginObject);
 console.log(result);
@@ -38,7 +38,7 @@ default values.
 Note that default for `isPrivate` is `true`.
 
 ```JavaScript
-import { createGroup } from 'gablib/gablib.js';
+import { createGroup } from 'gablib';
 
 const result = await createGroup(loginObject, {
   title           : 'My Group',
@@ -69,7 +69,7 @@ calling `getGroup()` with the group ID.
 Then provide the properties you want to change.
 
 ```JavaScript
-import { getGroup, editGroup } from 'gablib/gablib.js';
+import { getGroup, editGroup } from 'gablib';
 
 // get a group object for my group
 const group = await getGroup(loginObject, '123');

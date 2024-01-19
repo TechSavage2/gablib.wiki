@@ -17,7 +17,7 @@ Define the plugin using the `setMarkdownFunction()` function:
 
 ```JavaScript
 import { remark } from 'remark';
-import { setMarkdownFunction } from 'gablib/gablib.js';
+import { setMarkdownFunction } from 'gablib';
 
 async function mdStripper(markdown) {
   return await remark().use(strip).process(markdown);
