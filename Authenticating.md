@@ -77,3 +77,21 @@ const loginObject = await login({
   baseUrl  : credentials.baseUrl
 });
 ```
+
+Tip
+===
+
+You don't have to login each time you want to use the API with authentication.
+
+You can save the `accessToken` from the LoginObject or even serialize the object using
+the `lo.serialize()` and `lo.deserialize()`.
+
+You can also manually set the accessToken:
+
+```JavaScript
+const lo = new LoginObject();
+lo.accessToken = 'current-and-valid-access-token';
+```
+
+This should work with most API calls requiring a bearer token. Simply refresh the token using
+regular `login()` if the token has expired.
